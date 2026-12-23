@@ -1,0 +1,26 @@
+{
+  "house_slug": "eu-pvp-a",
+  "region": "eu",
+  "namespace": "dynamic-forever-eu",
+  "ruleset_id": 1,
+  "house_id": 110,
+  "updated_utc_day": "2026-12-23",
+  "comm": {
+    "last_modified": "Wed, 23 Dec 2026 13:14:41 GMT",
+    "timestamp": "2026-12-23T131441Z",
+    "asset": "eu-pvp-a_2026-12-23T131441Z_comm.json.gz",
+    "release": "scans-2026-W52",
+    "count": 116477,
+    "gz_bytes": 1210790,
+    "uploaded": true
+  },
+  "gear": {
+    "last_modified": "Wed, 23 Dec 2026 13:14:41 GMT",
+    "timestamp": "2026-12-23T131441Z",
+    "asset": "eu-pvp-a_2026-12-23T131441Z_gear.json.gz",
+    "release": "scans-2026-W52",
+    "count": 166303,
+    "gz_bytes": 1908291,
+    "uploaded": true
+  }
+}
