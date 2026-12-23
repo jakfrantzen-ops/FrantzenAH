@@ -1,0 +1,62 @@
+name: Hourly WoW Forever AH Scan
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Read previous heartbeat day
+        id: prev
+        run: |
+          python - <<'EOF'
+          import json, os, pathlib
+          p = pathlib.Path("latest.json")
+          day = ""
+          if p.exists():
+              try:
+                  day = str(json.loads(p.read_text(encoding="utf-8")).get("updated_utc_day", ""))
+              except Exception:
+                  day = ""
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"PREV_DAY={day}\n")
+          EOF
+
+      - name: Collect AH snapshot and upload to weekly Release
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python collect.py
+
+      - name: Commit daily heartbeat (keeps 60-day schedule alive)
+        env:
+          PREV_DAY: ${{ steps.prev.outputs.PREV_DAY }}
+        run: |
+          NEW_DAY=$(python -c "import json, pathlib; p=pathlib.Path('latest.json'); print(json.loads(p.read_text(encoding='utf-8')).get('updated_utc_day','') if p.exists() else '')")
+          if [ -n "$NEW_DAY" ] && [ "$NEW_DAY" != "$PREV_DAY" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add latest.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update latest.json heartbeat ($NEW_DAY)"
+              git push
+            fi
+          else
+            echo "Heartbeat already recorded for $NEW_DAY; skipping commit."
+          fi
