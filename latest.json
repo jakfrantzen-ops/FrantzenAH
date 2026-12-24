@@ -4,23 +4,23 @@
   "namespace": "dynamic-forever-eu",
   "ruleset_id": 1,
   "house_id": 110,
-  "updated_utc_day": "2026-12-23",
+  "updated_utc_day": "2026-12-24",
   "comm": {
-    "last_modified": "Wed, 23 Dec 2026 13:14:41 GMT",
-    "timestamp": "2026-12-23T131441Z",
-    "asset": "eu-pvp-a_2026-12-23T131441Z_comm.json.gz",
+    "last_modified": "Thu, 24 Dec 2026 01:14:37 GMT",
+    "timestamp": "2026-12-24T011437Z",
+    "asset": "eu-pvp-a_2026-12-24T011437Z_comm.json.gz",
     "release": "scans-2026-W52",
-    "count": 116477,
-    "gz_bytes": 1210790,
+    "count": 139895,
+    "gz_bytes": 1387341,
     "uploaded": true
   },
   "gear": {
-    "last_modified": "Wed, 23 Dec 2026 13:14:41 GMT",
-    "timestamp": "2026-12-23T131441Z",
-    "asset": "eu-pvp-a_2026-12-23T131441Z_gear.json.gz",
+    "last_modified": "Thu, 24 Dec 2026 01:14:38 GMT",
+    "timestamp": "2026-12-24T011438Z",
+    "asset": "eu-pvp-a_2026-12-24T011438Z_gear.json.gz",
     "release": "scans-2026-W52",
-    "count": 166303,
-    "gz_bytes": 1908291,
+    "count": 198286,
+    "gz_bytes": 2194225,
     "uploaded": true
   }
 }
